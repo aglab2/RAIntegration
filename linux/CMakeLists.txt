@@ -61,7 +61,7 @@ execute_process(
 
 include(${CMAKE_SOURCE_DIR}/srcs.cmake)
 
-add_library(ra SHARED ${RA_SOURCES} ${DEVKIT_SOURCES} ${RCHEEVOS_SOURCES})
+add_library(ra SHARED ${RA_SOURCES} ${DEVKIT_SOURCES} ${RCHEEVOS_SOURCES} dll.c)
 
 #set_source_files_properties(${DEVKIT_SOURCES} PROPERTIES COMPILE_OPTIONS "-include;${CMAKE_SOURCE_DIR}/compat/msvc_prelude.h")
 foreach(f ${RA_SOURCES} ${DEVKIT_SOURCES})
