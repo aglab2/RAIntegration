@@ -1,0 +1,6 @@
+RA_1.0 {
+  global:
+    _RA_*;
+  local:
+    *;
+};

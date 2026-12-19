@@ -16,7 +16,7 @@ class FileTextReader : public ra::services::TextReader
 {
 public:
     explicit FileTextReader(const std::wstring& sFilename)
-        : m_iStream(sFilename, std::ios::binary)
+        : m_iStream(RA_FSPATH(sFilename), std::ios::binary)
     {
     }
 

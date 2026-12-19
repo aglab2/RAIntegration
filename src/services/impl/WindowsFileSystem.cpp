@@ -227,7 +227,7 @@ std::unique_ptr<TextWriter> WindowsFileSystem::AppendTextFile(const std::wstring
     if (!oStream->is_open())
     {
         // failed to open the file - try creating it
-        std::ofstream file(sPath, std::ios::out);
+        std::ofstream file(RA_FSPATH(sPath), std::ios::out);
         if (file.is_open())
         {
             // create succeeded, reopen it

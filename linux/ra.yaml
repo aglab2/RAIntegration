@@ -1,0 +1,101 @@
+version: 0
+case-sensitive: false
+overlay-relative: true
+root-relative: overlay-dir
+roots:
+  - name: "/ra/context"
+    type: directory
+    contents:
+      - name: "IRCClient.hh"
+        type: file
+        external-contents: "../src/devkit/context/IRcClient.hh"
+  - name: "/ra/util"
+    type: directory
+    contents:
+      - name: "gsl.hh"
+        type: file
+        external-contents: "../src/devkit/util/GSL.hh"
+  - name: "/ra"
+    type: directory
+    contents:
+      - name: "gsl.hh"
+        type: file
+        external-contents: "../src/devkit/util/GSL.hh"
+  - name: "/ra/search"
+    type: directory
+    contents:
+      - name: "SearchImpl_4bit.hh"
+        type: file
+        external-contents: "../src/services/Search/SearchImpl_4bit.hh"
+      - name: "SearchImpl_8bit.hh"
+        type: file
+        external-contents: "../src/services/Search/SearchImpl_8bit.hh"
+      - name: "SearchImpl_16bit.hh"
+        type: file
+        external-contents: "../src/services/Search/SearchImpl_16bit.hh"
+      - name: "SearchImpl_16bit_aligned.hh"
+        type: file
+        external-contents: "../src/services/Search/SearchImpl_16bit_aligned.hh"
+      - name: "SearchImpl_16bit_be.hh"
+        type: file
+        external-contents: "../src/services/Search/SearchImpl_16bit_be.hh"
+      - name: "SearchImpl_16bit_be_aligned.hh"
+        type: file
+        external-contents: "../src/services/Search/SearchImpl_16bit_be_aligned.hh"
+      - name: "SearchImpl_24bit.hh"
+        type: file
+        external-contents: "../src/services/Search/SearchImpl_24bit.hh"
+      - name: "SearchImpl_32bit.hh"
+        type: file
+        external-contents: "../src/services/Search/SearchImpl_32bit.hh"
+      - name: "SearchImpl_32bit_aligned.hh"
+        type: file
+        external-contents: "../src/services/Search/SearchImpl_32bit_aligned.hh"
+      - name: "SearchImpl_32bit_be.hh"
+        type: file
+        external-contents: "../src/services/Search/SearchImpl_32bit_be.hh"
+      - name: "SearchImpl_32bit_be_aligned.hh"
+        type: file
+        external-contents: "../src/services/Search/SearchImpl_32bit_be_aligned.hh"
+      - name: "SearchImpl_asciitext.hh"
+        type: file
+        external-contents: "../src/services/Search/SearchImpl_asciitext.hh"
+      - name: "SearchImpl_bitcount.hh"
+        type: file
+        external-contents: "../src/services/Search/SearchImpl_bitcount.hh"
+      - name: "SearchImpl_double32.hh"
+        type: file
+        external-contents: "../src/services/Search/SearchImpl_double32.hh"
+      - name: "SearchImpl_double32_aligned.hh"
+        type: file
+        external-contents: "../src/services/Search/SearchImpl_double32_aligned.hh"
+      - name: "SearchImpl_double32_be.hh"
+        type: file
+        external-contents: "../src/services/Search/SearchImpl_double32_be.hh"
+      - name: "SearchImpl_double32_be_aligned.hh"
+        type: file
+        external-contents: "../src/services/Search/SearchImpl_double32_be_aligned.hh"
+      - name: "SearchImpl_float.hh"
+        type: file
+        external-contents: "../src/services/Search/SearchImpl_float.hh"
+      - name: "SearchImpl_float_aligned.hh"
+        type: file
+        external-contents: "../src/services/Search/SearchImpl_float_aligned.hh"
+      - name: "SearchImpl_float_be.hh"
+        type: file
+        external-contents: "../src/services/Search/SearchImpl_float_be.hh"
+      - name: "SearchImpl_float_be_aligned.hh"
+        type: file
+        external-contents: "../src/services/Search/SearchImpl_float_be_aligned.hh"
+      - name: "SearchImpl_mbf32.hh"
+        type: file
+        external-contents: "../src/services/Search/SearchImpl_mbf32.hh"
+      - name: "SearchImpl_mbf32_le.hh"
+        type: file
+        external-contents: "../src/services/Search/SearchImpl_mbf32_le.hh"
+      - name: "SearchImpl.cpp"
+        type: file
+        external-contents: "../src/services/Search/SearchImpl.cpp"
+      - name: "SearchImpl.hh"
+        type: file
+        external-contents: "../src/services/Search/SearchImpl.hh"

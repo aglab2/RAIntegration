@@ -16,7 +16,7 @@ class FileTextWriter : public ra::services::TextWriter
 {
 public:
     explicit FileTextWriter(const std::wstring& sFilename, std::ios_base::openmode nMode = std::ios::out)
-        : m_oStream(sFilename, std::ios::binary | nMode)
+        : m_oStream(RA_FSPATH(sFilename), std::ios::binary | nMode)
     {
     }
 

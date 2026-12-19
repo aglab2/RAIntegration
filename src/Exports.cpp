@@ -436,8 +436,8 @@ API void CCONV _RA_InstallMemoryBank(int nBankID, void* pReader, void* pWriter, 
     if (pEmulatorMemoryContext)
     {
         pEmulatorMemoryContext->AddMemoryBlock(nBankID, nBankSize,
-            static_cast<ra::context::impl::EmulatorMemoryContext::MemoryReadFunction*>(pReader),
-            static_cast<ra::context::impl::EmulatorMemoryContext::MemoryWriteFunction*>(pWriter));
+            reinterpret_cast<ra::context::impl::EmulatorMemoryContext::MemoryReadFunction*>(pReader),
+            reinterpret_cast<ra::context::impl::EmulatorMemoryContext::MemoryWriteFunction*>(pWriter));
     }
 }
 
@@ -447,7 +447,7 @@ API void CCONV _RA_InstallMemoryBankBlockReader(int nBankID, void* pReader)
     if (pEmulatorMemoryContext)
     {
         pEmulatorMemoryContext->AddMemoryBlockReader(
-            nBankID, static_cast<ra::context::impl::EmulatorMemoryContext::MemoryReadBlockFunction*>(pReader));
+            nBankID, reinterpret_cast<ra::context::impl::EmulatorMemoryContext::MemoryReadBlockFunction*>(pReader));
     }
 }
 
