@@ -21,8 +21,8 @@ WindowsFileSystem::WindowsFileSystem() noexcept
     m_sBaseDirectory = sBuffer;
     if (!m_sBaseDirectory.empty())
     {
-        if (m_sBaseDirectory.back() != L'\\')
-            m_sBaseDirectory.push_back(L'\\');
+        if (m_sBaseDirectory.back() != PATH_SEP_WCHAR)
+            m_sBaseDirectory.push_back(PATH_SEP_WCHAR);
     }
 }
 
@@ -93,7 +93,7 @@ size_t WindowsFileSystem::GetFilesInDirectory(const std::wstring& sDirectory, _I
 {
     std::wstring sBuffer;
     std::wstring sSearchString = MakeAbsolute(sBuffer, sDirectory);
-    sSearchString += L"\\*";
+    sSearchString += PATH_SEPW L"*";
 
     WIN32_FIND_DATAW ffdFile;
     HANDLE hFind = FindFirstFileW(sSearchString.c_str(), &ffdFile);

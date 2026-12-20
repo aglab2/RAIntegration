@@ -85,8 +85,8 @@ void OverlaySettingsViewModel::Commit()
     pWindowConfiguration.SetPopupLocation(Popup::Progress, GetProgressTrackerLocation());
 
     std::wstring sLocation = ScreenshotLocation();
-    if (!sLocation.empty() && sLocation.back() != '\\')
-        sLocation.push_back('\\');
+    if (!sLocation.empty() && sLocation.back() != PATH_SEP_WCHAR)
+        sLocation.push_back(PATH_SEP_WCHAR);
 
     pConfiguration.SetScreenshotDirectory(sLocation);
 
@@ -128,8 +128,8 @@ void OverlaySettingsViewModel::BrowseLocation()
     if (vmFolder.ShowSelectFolderDialog(*this) == ra::ui::DialogResult::OK)
     {
         std::wstring sLocation = vmFolder.GetFileName();
-        if (!sLocation.empty() && sLocation.back() != '\\')
-            sLocation.push_back('\\');
+        if (!sLocation.empty() && sLocation.back() != PATH_SEP_WCHAR)
+            sLocation.push_back(PATH_SEP_WCHAR);
 
         SetScreenshotLocation(sLocation);
     }

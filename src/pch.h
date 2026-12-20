@@ -14,6 +14,18 @@
 #pragma warning(disable : 4091 4191 4365 4464 4571 4619 4623 4625 4626 4768 4774 5026 5027 5039 5045)
 /* Windows Stuff */
 #include "windows_nodefines.h"
+
+#ifdef _WIN32
+#define PATH_SEP "\\"
+#define PATH_SEPW L"\\"
+#define PATH_SEP_CHAR '\\'
+#define PATH_SEP_WCHAR L'\\'
+#else
+#define PATH_SEP "/"
+#define PATH_SEPW L"/"
+#define PATH_SEP_CHAR '/'
+#define PATH_SEP_WCHAR L'/'
+#endif
 #include <ShlObj.h> // CommCtrl
 #include <WindowsX.h>
 #include <Windows.h>

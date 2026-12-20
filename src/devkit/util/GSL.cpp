@@ -7,19 +7,21 @@
 #include "util/Log.hh"
 #include "util/Strings.hh"
 
+static inline constexpr bool __gsl_is_separator(char c)
+{
+    return c == '\\' || c == '/';
+}
+
 static inline constexpr const char* __gsl_filename(const char* const str)
 {
     if (str == nullptr)
         return str;
 
-    if (str[0] == 's' && str[1] == 'r' && str[2] == 'c' && str[3] == '\\')
+    if (str[0] == 's' && str[1] == 'r' && str[2] == 'c' && __gsl_is_separator(str[3]))
         return str;
 
     const char* scan = str;
-    if (scan == nullptr)
-        return str;
-
-    while (*scan != '\\')
+    while (!__gsl_is_separator(*scan))
     {
         if (!*scan)
             return str;

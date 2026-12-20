@@ -11,11 +11,11 @@ namespace ra {
 namespace services {
 namespace impl {
 
-_CONSTANT_VAR RA_DIR_BASE = L"RACache\\";
-_CONSTANT_VAR RA_DIR_BADGE = L"RACache\\Badge\\";
-_CONSTANT_VAR RA_DIR_DATA = L"RACache\\Data\\";
-_CONSTANT_VAR RA_DIR_USERPIC = L"RACache\\UserPic\\";
-_CONSTANT_VAR RA_DIR_BOOKMARKS = L"RACache\\Bookmarks\\";
+_CONSTANT_VAR RA_DIR_BASE = L"RACache" PATH_SEPW;
+_CONSTANT_VAR RA_DIR_BADGE = L"RACache" PATH_SEPW L"Badge" PATH_SEPW;
+_CONSTANT_VAR RA_DIR_DATA = L"RACache" PATH_SEPW L"Data" PATH_SEPW;
+_CONSTANT_VAR RA_DIR_USERPIC = L"RACache" PATH_SEPW L"UserPic" PATH_SEPW;
+_CONSTANT_VAR RA_DIR_BOOKMARKS = L"RACache" PATH_SEPW L"Bookmarks" PATH_SEPW;
 
 static void PrepareDirectory(const ra::services::IFileSystem& pFileSystem, const std::wstring& sDirectory, bool bExpireOldFiles)
 {

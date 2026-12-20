@@ -31,7 +31,7 @@ static void ReadColor(Color& nColor, const ra::util::Json::Reader::Node& pColors
 void OverlayTheme::LoadFromFile()
 {
     const auto& pFileSystem = ra::services::ServiceLocator::Get<ra::services::IFileSystem>();
-    std::wstring sFullPath = pFileSystem.BaseDirectory() + L"Overlay\\theme.json";
+    std::wstring sFullPath = pFileSystem.BaseDirectory() + L"Overlay" PATH_SEPW L"theme.json";
     if (pFileSystem.GetFileSize(sFullPath) == -1)
         return;
 
@@ -42,7 +42,7 @@ void OverlayTheme::LoadFromFile()
     ra::util::Json::Reader pJson;
     if (!pJson.Parse(*pFile))
     {
-        RA_LOG_ERR("Unable to read %s: %s (%zu)", L"Overlay\\theme.json", pJson.GetParseError(), pJson.GetParseErrorOffset());
+        RA_LOG_ERR("Unable to read %s: %s (%zu)", L"Overlay" PATH_SEPW L"theme.json", pJson.GetParseError(), pJson.GetParseErrorOffset());
         return;
     }
 
@@ -115,7 +115,7 @@ void OverlayTheme::LoadFromFile()
 void EditorTheme::LoadFromFile()
 {
     const auto& pFileSystem = ra::services::ServiceLocator::Get<ra::services::IFileSystem>();
-    std::wstring sFullPath = pFileSystem.BaseDirectory() + L"Overlay\\editor_theme.json";
+    std::wstring sFullPath = pFileSystem.BaseDirectory() + L"Overlay" PATH_SEPW L"editor_theme.json";
     if (pFileSystem.GetFileSize(sFullPath) == -1)
         return;
 
@@ -126,7 +126,7 @@ void EditorTheme::LoadFromFile()
     ra::util::Json::Reader pJson;
     if (!pJson.Parse(*pFile))
     {
-        RA_LOG_ERR("Unable to read %s: %s (%zu)", L"Overlay\\editor_theme.json", pJson.GetParseError(), pJson.GetParseErrorOffset());
+        RA_LOG_ERR("Unable to read %s: %s (%zu)", L"Overlay" PATH_SEPW L"editor_theme.json", pJson.GetParseError(), pJson.GetParseErrorOffset());
         return;
     }
 

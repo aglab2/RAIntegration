@@ -116,6 +116,7 @@ std::wstring ImageRepository::GetFilename(ImageType nType, const std::string& sN
     {
         case ImageType::Badge:
             sFilename = pLocalStorage->GetPath(ra::services::StorageItemType::Badge, ra::util::String::Widen(sName));
+            std::replace(sFilename.begin(), sFilename.end(), L'\\', PATH_SEP_WCHAR);
             // if sName contains a supported file format extension, remove the ".png"
             RemoveRedundantFileExtension(sFilename, sName);
             break;
@@ -284,7 +285,7 @@ std::string ImageRepository::StoreImage(ImageType nType, const std::wstring& sPa
 
     std::wstring sFilename = GetFilename(nType, sFileMD5);
 
-    const auto nLocalIndex = sFilename.rfind(L"local\\");
+    const auto nLocalIndex = sFilename.rfind(L"local" PATH_SEPW);
     auto sDirectory = sFilename.substr(0, nLocalIndex + 5);
     if (!pFileSystem.DirectoryExists(sDirectory))
         pFileSystem.CreateDirectory(sDirectory);
