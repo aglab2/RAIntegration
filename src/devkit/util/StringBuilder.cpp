@@ -1,7 +1,51 @@
 #include "StringBuilder.hh"
 
+#ifdef DOWS
+#include <Windows.h>
+#endif
+
 namespace ra {
 namespace util {
+
+#ifdef DOWS
+
+_Use_decl_annotations_
+std::string StringBuilder::Narrow(std::wstring_view str)
+{
+    if (str.empty())
+        return {};
+
+    const int nLength = gsl::narrow_cast<int>(str.length());
+    const int nUtf8Length = ::WideCharToMultiByte(CP_UTF8, 0, str.data(), nLength, nullptr, 0, nullptr, nullptr);
+    if (nUtf8Length <= 0)
+        return {};
+
+    std::string sResult;
+    sResult.resize(nUtf8Length);
+    const int nWritten = ::WideCharToMultiByte(CP_UTF8, 0, str.data(), nLength, sResult.data(), nUtf8Length, nullptr, nullptr);
+    sResult.resize(nWritten > 0 ? nWritten : 0);
+    return sResult;
+}
+
+_Use_decl_annotations_
+std::wstring StringBuilder::Widen(std::string_view str)
+{
+    if (str.empty())
+        return {};
+
+    const int nLength = gsl::narrow_cast<int>(str.length());
+    const int nUnicodeLength = ::MultiByteToWideChar(CP_UTF8, 0, str.data(), nLength, nullptr, 0);
+    if (nUnicodeLength <= 0)
+        return {};
+
+    std::wstring sResult;
+    sResult.resize(nUnicodeLength);
+    const int nWritten = ::MultiByteToWideChar(CP_UTF8, 0, str.data(), nLength, sResult.data(), nUnicodeLength);
+    sResult.resize(nWritten > 0 ? nWritten : 0);
+    return sResult;
+}
+
+#else // !DOWS
 
 static std::pair<size_t, bool> CalculateUtf8Length(std::wstring_view str) noexcept
 {
@@ -314,6 +358,8 @@ std::wstring StringBuilder::Widen(std::string_view str)
     sResult.resize(nActualSize);
     return sResult;
 }
+
+#endif // DOWS
 
 void StringBuilder::AppendToString(_Inout_ std::string& sResult) const
 {
