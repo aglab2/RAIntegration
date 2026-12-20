@@ -107,6 +107,7 @@ target_link_libraries(ra PRIVATE
     ${DOWS}/lib/libole32.so
     ${DOWS}/lib/libwindowscodecs.so
     ${DOWS}/lib/libdows.so
+    ${DOWS}/lib/libshcore.so
     ${DOWS}/libatl.a
     pthread m
 )

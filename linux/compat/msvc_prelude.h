@@ -17,7 +17,21 @@
 // #include <windows.h>
 // #include <intsafe.h>
 
-extern "C" int UIntMult(unsigned uMultiplicand, unsigned uMultiplier, unsigned *puResult);
+#define __MINGW_INTSAFE_BODY(operation, x, y, overflow)	\
+{ \
+  if (__builtin_##operation##_overflow(x, y, result)) \
+  { \
+      *result = overflow; \
+      return -1; \
+  } \
+  return 0; \
+}
+
+#define __MINGW_INTSAFE_MATH(name, type, operation) \
+    static inline int name(type x, type y, type * result) \
+    __MINGW_INTSAFE_BODY(operation, x, y, ~0)
+
+__MINGW_INTSAFE_MATH(UIntMult, unsigned, mul)
 
 #ifndef _NODISCARD
 #define _NODISCARD [[nodiscard]]
