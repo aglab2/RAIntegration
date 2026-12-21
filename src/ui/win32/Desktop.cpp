@@ -10,6 +10,7 @@
 #include "ui/win32/AssetEditorDialog.hh"
 #include "ui/win32/BrokenAchievementsDialog.hh"
 #include "ui/win32/FileDialog.hh"
+#include "ui/win32/LunaWinEscape.hh"
 #include "ui/win32/GameChecksumDialog.hh"
 #include "ui/win32/LoginDialog.hh"
 #include "ui/win32/MessageBoxDialog.hh"
@@ -232,6 +233,13 @@ std::string Desktop::GetWindowsVersionString()
 
 void Desktop::OpenUrl(const std::string& sUrl) const
 {
+    const auto& pWinEscape = ra::ui::win32::luna::GetWinEscapeApi();
+    if (pWinEscape.OpenNativeFor != nullptr)
+    {
+        pWinEscape.OpenNativeFor(sUrl.c_str());
+        return;
+    }
+
     const auto sNativeUrl = ra::util::String::Widen(sUrl);
     ::ShellExecuteW(nullptr, L"open", sNativeUrl.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
 }

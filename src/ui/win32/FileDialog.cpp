@@ -6,6 +6,7 @@
 
 #include "ui/viewmodels/FileDialogViewModel.hh"
 #include "ui/viewmodels/WindowManager.hh"
+#include "ui/win32/LunaWinEscape.hh"
 #include "ui/win32/bindings/WindowBinding.hh"
 
 namespace ra {
@@ -142,9 +143,99 @@ static void ShowFolder(FileDialogViewModel& vmFileDialog, HWND hParentWnd)
     }
 }
 
+// Shows the dialog through the host's WinEscape API (native dialogs instead of the Wine ones).
+// Returns false if the host does not provide the callback needed for the requested mode.
+static bool TryShowWinEscape(FileDialogViewModel& vmFileDialog, HWND hParentWnd)
+{
+    const auto& pWinEscape = ra::ui::win32::luna::GetWinEscapeApi();
+    const auto nMode = vmFileDialog.GetMode();
+    switch (nMode)
+    {
+        case FileDialogViewModel::Mode::Open:
+            if (pWinEscape.OpenFileDialog == nullptr)
+                return false;
+            break;
+        case FileDialogViewModel::Mode::Save:
+            if (pWinEscape.SaveFileDialog == nullptr)
+                return false;
+            break;
+        case FileDialogViewModel::Mode::Folder:
+            if (pWinEscape.ChooseDirectory == nullptr)
+                return false;
+            break;
+        default:
+            return false;
+    }
+
+    const std::string sInitialDirectory = ra::util::String::Narrow(vmFileDialog.GetInitialDirectory());
+    const char* pInitialDirectory = sInitialDirectory.empty() ? nullptr : sInitialDirectory.c_str();
+
+    // filter strings must outlive the call
+    std::vector<std::pair<std::string, std::string>> vFilterStrings;
+    for (const auto& pPair : vmFileDialog.GetFileTypes())
+    {
+        std::wstring sName = pPair.second;
+        sName.append(L" (");
+        sName.append(pPair.first);
+        sName.push_back(L')');
+        vFilterStrings.emplace_back(ra::util::String::Narrow(sName), ra::util::String::Narrow(pPair.first));
+    }
+    vFilterStrings.emplace_back("All Files (*.*)", "*.*");
+
+    std::vector<LunaWinEscapeFilter> vFilters;
+    vFilters.reserve(vFilterStrings.size());
+    for (const auto& pPair : vFilterStrings)
+        vFilters.push_back({ pPair.first.c_str(), pPair.second.c_str() });
+    const auto nFilters = gsl::narrow_cast<int32_t>(vFilters.size());
+
+    const auto sResult = [&]() -> std::optional<std::string> {
+        switch (nMode)
+        {
+            case FileDialogViewModel::Mode::Open:
+                return ra::ui::win32::luna::RunDialog([&](char* pOut, size_t nOutSize) {
+                    return pWinEscape.OpenFileDialog(hParentWnd, 1, vFilters.data(), nFilters, pInitialDirectory, pOut, nOutSize);
+                });
+
+            case FileDialogViewModel::Mode::Save:
+            {
+                const std::string sDefaultName = ra::util::String::Narrow(vmFileDialog.GetFileName());
+                return ra::ui::win32::luna::RunDialog([&](char* pOut, size_t nOutSize) {
+                    return pWinEscape.SaveFileDialog(hParentWnd, vFilters.data(), nFilters,
+                        sDefaultName.empty() ? nullptr : sDefaultName.c_str(), pInitialDirectory, pOut, nOutSize);
+                });
+            }
+
+            case FileDialogViewModel::Mode::Folder:
+            {
+                const std::wstring& sTitle = vmFileDialog.GetWindowTitle();
+                return ra::ui::win32::luna::RunDialog([&](char* pOut, size_t nOutSize) {
+                    return pWinEscape.ChooseDirectory(hParentWnd, sTitle.empty() ? nullptr : sTitle.c_str(),
+                        pInitialDirectory, pOut, nOutSize);
+                });
+            }
+
+            default:
+                return std::nullopt;
+        }
+    }();
+
+    if (!sResult)
+    {
+        vmFileDialog.SetDialogResult(ra::ui::DialogResult::Cancel);
+        return true;
+    }
+
+    vmFileDialog.SetFileName(ra::util::String::Widen(*sResult));
+    vmFileDialog.SetDialogResult(ra::ui::DialogResult::OK);
+    return true;
+}
+
 void FileDialog::Presenter::DoShowModal(ra::ui::WindowViewModelBase& oViewModel, HWND hParentWnd)
 {
     auto& vmFileDialog = dynamic_cast<FileDialogViewModel&>(oViewModel);
+
+    if (TryShowWinEscape(vmFileDialog, hParentWnd))
+        return;
 
     if (vmFileDialog.GetMode() == FileDialogViewModel::Mode::Folder)
     {

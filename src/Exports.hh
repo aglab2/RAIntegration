@@ -134,6 +134,10 @@ extern "C" {
     API void CCONV _RA_InstallSharedFunctions(bool(*)(void), void(*fpCauseUnpause)(void), void(*fpRebuildMenu)(void), void(*fpEstimateTitle)(char*), void(*fpResetEmulation)(void), void(*fpLoadROM)(const char*));
     API void CCONV _RA_InstallSharedFunctionsExt(bool(*)(void), void(*fpCauseUnpause)(void), void(*fpCausePause)(void), void(*fpRebuildMenu)(void), void(*fpEstimateTitle)(char*), void(*fpResetEmulation)(void), void(*fpLoadROM)(const char*));
 
+    // Luna extension: receives the host's WinEscape table (native file dialogs, opening URLs natively).
+    struct LunaWinEscapeApi;
+    API void CCONV _RA_LunaRegisterWinEscapeApi(const LunaWinEscapeApi* pApi);
+
     struct ControllerInput;
     API void CCONV _RA_NavigateOverlay(_In_ const ControllerInput* pInput);
     API int CCONV _RA_IsOverlayFullyVisible();

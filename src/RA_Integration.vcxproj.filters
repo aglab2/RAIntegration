@@ -216,6 +216,9 @@
     <ClCompile Include="ui\win32\FileDialog.cpp">
       <Filter>UI\Win32</Filter>
     </ClCompile>
+    <ClCompile Include="ui\win32\LunaWinEscape.cpp">
+      <Filter>UI\Win32</Filter>
+    </ClCompile>
     <ClCompile Include="ui\win32\bindings\GridTextColumnBinding.cpp">
       <Filter>UI\Win32\Bindings</Filter>
     </ClCompile>
@@ -663,6 +666,9 @@
       <Filter>UI\ViewModels</Filter>
     </ClInclude>
     <ClInclude Include="ui\win32\FileDialog.hh">
+      <Filter>UI\Win32</Filter>
+    </ClInclude>
+    <ClInclude Include="ui\win32\LunaWinEscape.hh">
       <Filter>UI\Win32</Filter>
     </ClInclude>
     <ClInclude Include="ui\viewmodels\OverlaySettingsViewModel.hh">

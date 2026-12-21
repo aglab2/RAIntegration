@@ -38,6 +38,7 @@
 #include "ui\viewmodels\OverlayManager.hh"
 #include "ui\viewmodels\WindowManager.hh"
 #include "ui\win32\Desktop.hh"
+#include "ui\win32\LunaWinEscape.hh"
 #include "ui\win32\OverlayWindow.hh"
 #include "ui\win32\bindings\ControlBinding.hh"
 
@@ -256,6 +257,11 @@ API void CCONV _RA_InstallSharedFunctionsExt(bool(*)(void), void(*fpCauseUnpause
     pEmulatorContext.SetUnpauseFunction(fpCauseUnpause);
     pEmulatorContext.SetGetGameTitleFunction(fpEstimateTitle);
     pEmulatorContext.SetRebuildMenuFunction(fpRebuildMenu);
+}
+
+API void CCONV _RA_LunaRegisterWinEscapeApi(const LunaWinEscapeApi* pApi)
+{
+    ra::ui::win32::luna::SetWinEscapeApi(pApi);
 }
 
 API HMENU CCONV _RA_CreatePopupMenu()

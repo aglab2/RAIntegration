@@ -88,6 +88,7 @@ set(RA_SOURCES
     ${SRC}/ui/win32/Desktop.cpp
     ${SRC}/ui/win32/DialogBase.cpp
     ${SRC}/ui/win32/FileDialog.cpp
+    ${SRC}/ui/win32/LunaWinEscape.cpp
     ${SRC}/ui/win32/GameChecksumDialog.cpp
     ${SRC}/ui/win32/LoginDialog.cpp
     ${SRC}/ui/win32/MemoryBookmarksDialog.cpp
