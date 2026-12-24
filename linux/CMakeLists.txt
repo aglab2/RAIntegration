@@ -40,9 +40,6 @@ add_compile_options(
 #add_link_options(-fsanitize=address)
 
 include_directories(SYSTEM dows-release/include dows-release/idl)
-include_directories(
-    ../../sdl-release/include
-)
 
 # TODO: enable LTO for Release when ready.
 # add_compile_options($<$<CONFIG:Release>:-flto=thin>)
